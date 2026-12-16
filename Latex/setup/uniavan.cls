@@ -367,7 +367,11 @@
 %imprime sumario
 \newcommand{\imprimirsumario}{%
     \pdfbookmark[0]{\contentsname}{toc}
-    \tableofcontents*
+    \begingroup
+        % Mantem os comandos de link fora do titulo convertido em maiusculas.
+        \hypersetup{linktoc=page}%
+        \tableofcontents*
+    \endgroup
     \cleardoublepage
 }
 % imprime glossário
@@ -520,7 +524,7 @@
 \renewcommand{\theequation}{(\origtheequation)}
 \providecommand*{\equationautorefnameplural}{Equações}
 % Fix large symbols 
-\DeclareSymbolFont{largesymbols}{OMX}{helvet}{m}{n}
+\DeclareSymbolFont{largesymbols}{OMX}{cmex}{m}{n}
 \DeclareMathAccent{\wideparen}{\mathord}{largesymbols}{"F3} 
 % Ajuste do tamanho das fontes matemáticas
 \DeclareMathSizes{12}{12}{10}{7}
@@ -530,14 +534,14 @@
 \newglossarystyle{mylong1}{% modificado de https\://tex.stackexchange.com/a/166209/151962
     \setglossarystyle{long}%
     \renewenvironment{theglossary}%
-    {\begin{longtable*}[l]{@{}p{\dimexpr 3.0cm-\tabcolsep}p{0.78\hsize}}}% <-- change the value here
+    {\begin{longtable*}[l]{@{}p{\dimexpr 3.0cm-\tabcolsep}p{\dimexpr\linewidth-3.0cm-2\tabcolsep\relax}}}% <-- change the value here
         {\end{longtable*}}%
 }
 % Só um pequeno recuo em relação ao primeiro
 \newglossarystyle{mylong2}{% modificado de https\://tex.stackexchange.com/a/166209/151962
     \setglossarystyle{long}%
     \renewenvironment{theglossary}%
-    {\begin{longtable*}[l]{@{}p{\dimexpr 2.0cm-\tabcolsep}p{0.86\hsize}}}% <-- change the value here
+    {\begin{longtable*}[l]{@{}p{\dimexpr 2.0cm-\tabcolsep}p{\dimexpr\linewidth-2.0cm-2\tabcolsep\relax}}}% <-- change the value here
         {\end{longtable*}}%
 }
 \addto\captionsbrazil{
